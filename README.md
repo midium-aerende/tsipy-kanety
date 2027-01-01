@@ -6,4 +6,4 @@ Le jeu de billes de la cour, en 3D, sur téléphone : cercle, triangle et piquet
 - **Site :** dossier `public/`, mis en ligne avec `sh publier.sh` (dans Google Cloud Shell)
 - **Publication automatique :** lancer une fois `sh auto.sh` dans Google Cloud Shell ; ensuite chaque changement de `public/` sur `main` met https://tsipy-kanety.web.app à jour
 
-Composants libres : voir [`public/licences.txt`](public/licences.txt).
+Mentions des composants libres : en commentaire à la fin de `public/index.html` et `public/jouer/index.html`.

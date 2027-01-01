@@ -4179,3 +4179,56 @@ roughnessFactor=mix(roughnessFactor,.18,nail());`)},g}function $t(g,M,w,T){let S
 `);oe.forEach((Te,ce)=>xe=xe.split(Te).join("@"+ce+"@"));let L={};for(let[Te,ce]of Object.entries(se.pics))L[Te]=oe.indexOf(ce);await md.put({k:gd,css:xe,blobs:se.made.map(Te=>Te[1]),pics:L,gauge:oe.indexOf(se.gaugeUrl)}),window.__art="drawn",_o=!1})().catch(S=>{_o=!1,console.error("forge",S);for(let k in yo)Kl(k);M()}),w}p.compileAsync(m,_).catch(()=>{}),await Kf(),document.body.classList.remove("forging"),fo(),setTimeout(()=>P("tri"),250),setTimeout(()=>P("nails"),600);let Mr=new r(0,0,1),vd=new r(0,20,28),xd=new r(0,0,2),br=new r,Sr=new r,_d=new r,yd=performance.now(),Md=0;function Jf(g){let M=g-yd;yd=g;let w=Math.min(.05,M/1e3),T=Zn(),S=td();if(!S){if(D.phase==="aim"&&D.ai&&D.turn===1&&(D.timer-=w,D.timer<=0&&ed()),D.phase==="flick"){Xi+=w;let De=Math.min(1,Xi/.07);at.pose(De),De>=1&&Kn()}if(D.phase==="roll"){for(an+=w*vr;an>=d&&D.phase==="roll";)Ju(d),an-=d,D.timer+=d;Wl(),($u()&&D.timer>.3||D.timer>12)&&Qu()}}if(co&&!S&&pa(co*w*5),Mi)if(S||!Ui())gs(!0);else{Mi.t+=w;let De=Mi.t/.95%2;Qt=Math.max(.02,De<1?De:2-De),t("bFire").lastElementChild.textContent=Math.round(Qt*100)+"%"}t("needle2").style.height=(Mi?Qt*100:0)+"%";for(let De of et)De.active&&gn(De);let k=D.phase==="aim"||D.phase==="flick";yi+=((k?0:1)-yi)*Math.min(1,w*(k?14:4)),k?(at.root.position.set(T.pos.x,at.hold+K(T.pos.x,T.pos.z),T.pos.z),at.root.rotation.y=Math.atan2(-Wt.z,Wt.x)):(at.root.position.y+=w*14*yi,at.root.position.addScaledVector(Wt,-w*10*yi)),at.root.visible=Vt.visible=yi<.9;{let De=T.pos.x-Wt.x*3.6,Re=T.pos.z-Wt.z*3.6;Vt.position.set(De,K(De,Re)+.06,Re),Vt.rotation.y=at.root.rotation.y,Vt.scale.set(8,1,4.2),Vt.material.opacity=.7*(1-yi)}let se=Dn.ctrl==="button",oe=Dn.guide&&Ui()&&(se||xn&&Qt>.04),xe=oe?Hf(T):null,L=oe?sd(h+Qt*(u-h)):0,Te=Gf(T.pos,Wt,Math.min(xe?xe.t:99,se&&!Mi?4.5:L*dn().guide,15));if(yr.visible=!!oe&&Te>1.2,yr.visible){ad.setStyle(nd(Qt)),yr.material.color.copy(ad);let De=g/420%1;for(let Re=0;Re<uo;Re++){let Fe=1+(Te-1)*(Re+De)/uo,$e=T.pos.x+Wt.x*Fe,mt=T.pos.z+Wt.z*Fe;po.position.set($e,K($e,mt)+.2,mt),po.scale.setScalar(1.15-Re/uo*.6),po.updateMatrix(),yr.setMatrixAt(Re,po.matrix)}yr.instanceMatrix.needsUpdate=!0}if(vs.visible=!!xe&&xe.t<=L&&Z<3&&!(se&&!Mi),vs.visible){let De=xe.ball.pos;vs.position.set(De.x,K(De.x,De.z)+.2,De.z),vs.scale.setScalar(1+Math.sin(g/110)*.08)}if(!xn||xn.turn){k&&(Mr.set(T.pos.x,0,T.pos.z),Mr.lengthSq()<.1&&Mr.set(0,0,1),Mr.normalize());let De=_.aspect<.8,Re=Math.max(0,Math.hypot(T.pos.x,T.pos.z)-s);k&&D.lag?(br.set(3.5,De?25:19,De?-19:-15),Sr.set(0,0,5)):k?(_d.crossVectors(xr,Mr),br.copy(Mr).multiplyScalar((De?26:23)+Re).addScaledVector(_d,-3.5).setY(De?25:16),Sr.copy(Mr).multiplyScalar(3)):(br.copy(Mr).multiplyScalar(De?21:17).setY(De?29:20),Sr.set(0,0,0),t("menu").hidden||(_.aspect>=1.25&&innerWidth>=700?Sr.x=br.x=4:(Sr.z=De?7:4,br.z+=De?7:4))),ho&&S===!1&&(D.lag?(br.set(0,38,-4),Sr.set(0,0,4)):(br.set(0,38,11),Sr.set(0,0,2))),vd.lerp(br,Math.min(1,w*4)),xd.lerp(Sr,Math.min(1,w*4.5))}_.position.copy(vd),_.lookAt(xd);let ce=Ui()&&!xn&&!Mi;t("hint").hidden=!(ce&&!hi),t("deck").hidden=S||D.phase==="over",t("bFire").hidden=!se,t("bFire").disabled=!Ui(),Pt==="nails"&&D&&!D.lag&&ji.forEach((De,Re)=>{var mt;let Fe=Ft[Re],$e=!!((mt=D.armed)!=null&&mt[Re])&&Fe.active&&D.phase!=="over";De.visible=$e,$e&&De.position.set(Fe.pos.x,.12,Fe.pos.z)});let Pe=ce&&!D.lag&&D.onLine[D.turn];t("slide").hidden=!Pe,Md++,S||Vf(M),(!S||Md%(_o?6:2)===0)&&p.render(m,_)}p.setAnimationLoop(Jf),(wd=(Mo=(Sd=window.claude)==null?void 0:Sd.hot)==null?void 0:Mo.snapshot)==null||wd.call(Mo,()=>({G:{...D,shot:null,phase:D.phase==="over"?"over":"aim"},balls:et.map(g=>[g.active?1:0,g.pos.x,g.pos.z])}));let bd=g=>{!(g!=null&&g.G)||g.G.phase==="over"||(D=g.G,ht(D.level||1,D.land||1),Qe(D.mode||"circle",D.level||1),sn.visible=Pt==="nails",g.balls.forEach(([M,w,T],S)=>M?jt(et[S],w,T):_t(et[S])),t("menu").hidden=!0,ui(["Reprise"]))};(Ed=(Td=window.claude)==null?void 0:Td.hot)!=null&&Ed.ready?window.claude.hot.ready(bd):bd((Rd=(Ad=window.claude)==null?void 0:Ad.hot)==null?void 0:Rd.data),window.__k={land:A,shapeLand:ht,get G(){return D},info:()=>({calls:p.info.render.calls,tris:p.info.render.triangles,ratio:Xr}),autoGame(g="circle",M=2,w=!1){Qe(g,M),ua(!0),D.test=!w,t("menu").hidden=!0;let T=0;for(;D.phase!=="over"&&T<500;){for(ed(),Kn();D.timer<12&&(Ju(d),D.timer+=d,Wl(),!(D.timer>.3&&$u())););Qu(),T++}return{m:g,lv:M,shots:T,score:D.score,bags:Xn,msg:D.over}}}})();})();
 </script></body>
 </html>
+<!--
+Tsipy Kanety - composants libres
+
+== three.js (MIT) ==
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+== Modèle de main "generic-hand", WebXR Input Profiles (MIT) ==
+MIT License
+
+Copyright (c) 2019 Amazon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+== Police Grandstander (SIL Open Font License 1.1) ==
+Copyright 2010 The Grandstander Project Authors (https://github.com/Etcetera-Type-Co/Grandstander)
+Licence : https://openfontlicense.org
+-->
