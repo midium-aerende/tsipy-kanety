@@ -48,6 +48,7 @@ h2{font-size:28px;text-align:center;margin:64px 0 20px}
 .shots{display:flex;gap:18px;overflow-x:auto;padding:4px 4px 22px;scroll-snap-type:x mandatory}
 .shots img{flex:none;width:min(240px,66vw);scroll-snap-align:center;border:8px solid var(--bark);border-radius:26px;box-shadow:0 10px 18px rgba(40,20,5,.35)}
 @media (min-width:820px){.shots{justify-content:center}}
+.demo{display:block;width:min(300px,78vw);height:auto;aspect-ratio:9/16;margin:0 auto;background:var(--bark);border:8px solid var(--bark);border-radius:26px;box-shadow:0 10px 18px rgba(40,20,5,.35)}
 .steps{list-style:none;display:grid;gap:18px;max-width:520px;margin:0 auto;counter-reset:step}
 .steps li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;counter-increment:step}
 .steps li::before{content:counter(step);width:64px;height:66px;display:grid;place-items:center;padding-bottom:6px;font-size:28px;font-weight:800;background:url(art/slice.webp) center/100% 100% no-repeat}
@@ -81,6 +82,12 @@ h2{font-size:28px;text-align:center;margin:64px 0 20px}
   </div>
   <img class="phone" src="art/shot-tri.webp" alt="Partie de triangle : la main vise des billes sur un sol de sable avec des trous, des cailloux et des brindilles" width="720" height="1400">
 </header>
+
+<h2>La démo en vidéo</h2>
+<video class="demo" controls playsinline preload="none" poster="art/demo.webp" width="720" height="1280" aria-label="Démo de Tsipy Kanety : cercle, triangle et piquet">
+  <source src="demo.mp4" type="video/mp4">
+  <a href="demo.mp4">Voir la vidéo</a>
+</video>
 
 <h2>Trois façons de jouer</h2>
 <div class="games">

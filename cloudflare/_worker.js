@@ -3,8 +3,27 @@
 const SOURCE = 'https://raw.githubusercontent.com/midium-aerende/tsipy-kanety/main/public';
 const TYPES = {
   html: 'text/html; charset=utf-8', txt: 'text/plain; charset=utf-8',
-  webp: 'image/webp', png: 'image/png', woff2: 'font/woff2',
+  webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4',
 };
+
+// Les lecteurs vidéo demandent des morceaux du fichier (Range), surtout sur iPhone.
+function video(request, data, headers) {
+  const size = data.byteLength;
+  const head = request.method === 'HEAD';
+  headers['Accept-Ranges'] = 'bytes';
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  if (!m || (!m[1] && !m[2])) {
+    headers['Content-Length'] = String(size);
+    return new Response(head ? null : data, { headers });
+  }
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end)
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  headers['Content-Length'] = String(end - start + 1);
+  return new Response(head ? null : data.slice(start, end + 1), { status: 206, headers });
+}
 
 export default {
   async fetch(request) {
@@ -24,12 +43,12 @@ export default {
       return new Response(res.status === 404 ? 'Page introuvable' : 'Site momentanément indisponible',
         { status: res.status === 404 ? 404 : 502 });
     const maxAge = path.endsWith('.html') ? 120 : 86400;
-    return new Response(request.method === 'HEAD' ? null : res.body, {
-      headers: {
-        'Content-Type': type,
-        'Cache-Control': `public, max-age=${maxAge}`,
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
+    const headers = {
+      'Content-Type': type,
+      'Cache-Control': `public, max-age=${maxAge}`,
+      'X-Content-Type-Options': 'nosniff',
+    };
+    if (type === 'video/mp4') return video(request, await res.arrayBuffer(), headers);
+    return new Response(request.method === 'HEAD' ? null : res.body, { headers });
   },
 };
