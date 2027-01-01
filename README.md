@@ -4,5 +4,6 @@ Le jeu de billes de la cour, en 3D, sur téléphone : cercle, triangle et piquet
 
 - **Android 7 ou plus :** [télécharger tsipy-kanety.apk](https://github.com/midium-aerende/tsipy-kanety/raw/main/tsipy-kanety.apk) (fonctionne sans internet)
 - **Site :** dossier `public/`, mis en ligne avec `sh publier.sh` (dans Google Cloud Shell)
+- **Publication automatique :** lancer une fois `sh auto.sh` dans Google Cloud Shell ; ensuite chaque changement de `public/` sur `main` met https://tsipy-kanety.web.app à jour
 
 Composants libres : voir [`public/licences.txt`](public/licences.txt).
