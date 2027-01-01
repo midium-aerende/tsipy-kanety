@@ -2,6 +2,7 @@
 # Met le site en ligne sur Firebase Hosting (à lancer dans Google Cloud Shell).
 #   sh publier.sh                      -> le projet Firebase est proposé automatiquement
 #   sh publier.sh ID_DU_PROJET [COMPTE_GITHUB/DEPOT]
+#   SITE=mon-nom sh publier.sh ...     -> adresse https://mon-nom.web.app
 # Le dépôt GitHub doit être public et contenir tsipy-kanety.apk.
 set -e
 cd "$(dirname "$0")"
@@ -54,4 +55,17 @@ if [ -z "$APK" ]; then
   exit 1
 fi
 sed "s#__APK_URL__#$APK#g" index.modele.html > public/index.html
-firebase deploy --only hosting --project "$PROJET"
+if [ -z "${SITE:-}" ]; then
+  firebase deploy --only hosting --project "$PROJET"
+  exit
+fi
+
+# adresse choisie : on crée le site s'il n'existe pas encore dans le projet
+if ! firebase hosting:sites:get "$SITE" --project "$PROJET" >/dev/null 2>&1; then
+  if ! firebase hosting:sites:create "$SITE" --project "$PROJET"; then
+    echo "Impossible de créer $SITE.web.app (le nom est peut-être déjà pris)."
+    exit 1
+  fi
+fi
+node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("firebase.json","utf8"));c.hosting.site=process.argv[1];fs.writeFileSync("firebase.site.json",JSON.stringify(c))' "$SITE"
+firebase deploy --only hosting --project "$PROJET" --config firebase.site.json
