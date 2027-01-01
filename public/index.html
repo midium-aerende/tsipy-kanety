@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tsipy Kanety, le jeu de billes à télécharger</title>
+<meta name="description" content="Tsipy Kanety : le jeu de billes en 3D pour Android. Cercle, triangle et piquet, contre l'ordinateur ou à deux, sans internet.">
+<meta name="theme-color" content="#8fc4e8">
+<meta property="og:title" content="Tsipy Kanety">
+<meta property="og:description" content="Le jeu de billes de la cour, sur ton téléphone.">
+<meta property="og:image" content="icone-512.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Kid;font-weight:600;font-display:swap;src:url(grandstander-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Kid;font-weight:800;font-display:swap;src:url(grandstander-latin-800-normal.woff2) format('woff2')}
+:root{--bark:#3a2110;--cream:#fff1cf;--sand:#dcbb87}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:600 17px/1.5 Kid,ui-rounded,system-ui,sans-serif;color:var(--bark);background:linear-gradient(#8fc4e8 0,#e9d2a8 560px,var(--sand) 100%) var(--sand);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-weight:800;line-height:1.15;text-wrap:balance}
+.hero,.intro{display:grid;justify-items:center;text-align:center;gap:14px}.hero{padding-top:10px;gap:24px}
+.hang{position:relative;width:min(320px,86vw)}
+.hang .rope{position:relative;z-index:1;width:81.4%;margin:0 auto -11.4%}
+.hang .leaf{position:absolute;width:74px}.hang .leaf.a{left:-20px;bottom:-14px}.hang .leaf.b{right:-18px;top:28px;transform:scaleX(-1)}
+h1 img{width:100%}
+.lead{font-size:20px;max-width:24ch}
+.go{display:block;width:min(320px,90vw);transition:transform .08s,filter .08s}
+.go img{width:100%}
+.go.second{width:min(270px,78vw)}
+.go:active{transform:translateY(4px) scale(.97);filter:brightness(.85)}
+.go:focus-visible,.foot a:focus-visible{outline:4px solid var(--bark);outline-offset:4px}
+.facts{font-size:15px}
+.phone{width:min(270px,74vw);border:9px solid var(--bark);border-radius:30px;box-shadow:0 14px 26px rgba(40,20,5,.4)}
+h2{font-size:28px;text-align:center;margin:64px 0 20px}
+.games{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.games article{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}
+.framed{position:relative;width:min(330px,100%);aspect-ratio:525/368}
+.framed .view{position:absolute;inset:7% 7% 9% 7%;width:86%;height:84%;object-fit:cover}
+.framed .wood{position:absolute;inset:0;width:100%;height:100%}
+.tag{color:var(--cream);font-size:22px;width:210px;aspect-ratio:448/123;display:grid;place-items:center;padding-bottom:6px;background:url(art/name.webp) center/100% 100% no-repeat;text-shadow:0 2px 0 var(--bark)}
+.games p{max-width:32ch}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:4px 4px 22px;scroll-snap-type:x mandatory}
+.shots img{flex:none;width:min(240px,66vw);scroll-snap-align:center;border:8px solid var(--bark);border-radius:26px;box-shadow:0 10px 18px rgba(40,20,5,.35)}
+@media (min-width:820px){.shots{justify-content:center}}
+.steps{list-style:none;display:grid;gap:18px;max-width:520px;margin:0 auto;counter-reset:step}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;counter-increment:step}
+.steps li::before{content:counter(step);width:64px;height:66px;display:grid;place-items:center;padding-bottom:6px;font-size:28px;font-weight:800;background:url(art/slice.webp) center/100% 100% no-repeat}
+.again{display:grid;justify-items:center;margin-top:34px}
+.foot{text-align:center;font-size:14px;padding:56px 18px 30px}
+@media (min-width:820px){.hero{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:80px;padding-top:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="intro">
+  <div class="hang">
+    <img class="rope" src="art/rope.webp" alt="">
+    <h1><img src="art/sign.webp" alt="Tsipy Kanety" width="508" height="294"></h1>
+    <img class="leaf a" src="art/leaves.webp" alt=""><img class="leaf b" src="art/leaves.webp" alt="">
+  </div>
+  <p class="lead">Le jeu de billes de la cour, sur ton téléphone.</p>
+  <a class="go dl" href="https://github.com/midium-aerende/tsipy-kanety/raw/main/tsipy-kanety.apk"><img src="art/dl.webp" alt="Télécharger l'application Android" width="560" height="168"></a>
+  <p class="facts">Android 7 ou plus, 0,8 Mo, sans internet</p>
+  <a class="go second" href="jouer/"><img src="art/play.webp" alt="Jouer ici, dans le navigateur" width="525" height="126"></a>
+  </div>
+  <img class="phone" src="art/shot-tri.webp" alt="Partie de triangle : la main vise des billes sur un sol de sable avec des trous, des cailloux et des brindilles" width="720" height="1400">
+</header>
+
+<h2>Trois façons de jouer</h2>
+<div class="games">
+  <article>
+    <div class="framed"><img class="view" src="art/circle.webp" alt=""><img class="wood" src="art/frame.webp" alt=""></div>
+    <h3 class="tag">Cercle</h3>
+    <p>Depuis la ligne, sors les billes du cercle&nbsp;: elles vont dans ton sac.</p>
+  </article>
+  <article>
+    <div class="framed"><img class="view" src="art/tri.webp" alt=""><img class="wood" src="art/frame.webp" alt=""></div>
+    <h3 class="tag">Triangle</h3>
+    <p>La même chasse dans un triangle. Celui qui gagne le plus de billes l'emporte.</p>
+  </article>
+  <article>
+    <div class="framed"><img class="view" src="art/nails.webp" alt=""><img class="wood" src="art/frame.webp" alt=""></div>
+    <h3 class="tag">Piquet</h3>
+    <p>Passe entre les deux piquets pour entrer, puis touche la bille adverse&nbsp;: KO&nbsp;!</p>
+  </article>
+</div>
+
+<h2>Le terrain fait la difficulté</h2>
+<div class="shots">
+  <img src="art/shot-circle.webp" alt="Niveau facile : terrain plat" loading="lazy" width="720" height="1400">
+  <img src="art/shot-tri.webp" alt="Niveau moyen : quelques trous, cailloux et brindilles" loading="lazy" width="720" height="1400">
+  <img src="art/shot-nails.webp" alt="Niveau difficile : terrain très accidenté" loading="lazy" width="720" height="1400">
+</div>
+
+<h2>Installer sur Android</h2>
+<ol class="steps">
+  <li>Appuie sur « Télécharger » et garde le fichier.</li>
+  <li>Ouvre-le. Si Android le demande, autorise l'installation depuis ton navigateur.</li>
+  <li>Appuie sur « Installer », puis lance Tsipy Kanety.</li>
+</ol>
+<div class="again"><a class="go" href="https://github.com/midium-aerende/tsipy-kanety/raw/main/tsipy-kanety.apk"><img src="art/dl.webp" alt="Télécharger l'application Android" loading="lazy"></a></div>
+</main>
+<footer class="foot"><a href="licences.txt">Composants libres</a></footer>
+</body>
+</html>
