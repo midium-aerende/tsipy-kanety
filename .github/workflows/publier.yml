@@ -1,9 +1,7 @@
 name: Publier le site
 
+# Lancement manuel seulement tant que `sh auto.sh` n'a pas été exécuté.
 on:
-  push:
-    branches: [main]
-    paths: ['public/**', 'firebase.json']
   workflow_dispatch:
 
 permissions:
